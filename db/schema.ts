@@ -21,6 +21,10 @@ export const sessionTable = pgTable('session_table', {
 export type InsertSession = typeof sessionTable.$inferInsert;
 export type Session = typeof sessionTable.$inferSelect;
 
+export const householdsTable = pgTable('households_table', {
+  id: serial("id").primaryKey(),
+});
+
 export const relations = defineRelations({ usersTable, sessionTable }, (r) => ({
   sessionTable: {
     session: r.one.usersTable({
