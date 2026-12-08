@@ -25,7 +25,20 @@ export const householdsTable = pgTable('households_table', {
   id: serial("id").primaryKey(),
 });
 
-export const relations = defineRelations({ usersTable, sessionTable }, (r) => ({
+export type InsertHousehold = typeof householdsTable.$inferInsert;
+export type Household = typeof householdsTable.$inferSelect;
+
+export const guestsTable = pgTable('guests_table', {
+  id: serial("id").primaryKey(),
+  firstName: text("first_name").notNull(),
+  lastName: text("last_name").notNull(),
+  householdId: serial("household_id").notNull(),
+});
+
+export type InsertGuest = typeof guestsTable.$inferInsert;
+export type Guest = typeof guestsTable.$inferSelect;
+
+export const relations = defineRelations({ usersTable, sessionTable, householdsTable, guestsTable }, (r) => ({
   sessionTable: {
     session: r.one.usersTable({
       from: r.sessionTable.userId,
@@ -34,5 +47,14 @@ export const relations = defineRelations({ usersTable, sessionTable }, (r) => ({
   },
   users: {
     sessions: r.many.sessionTable(),
+  },
+  guestsTable: {
+    guest: r.one.householdsTable({
+      from: r.guestsTable.householdId,
+      to: r.householdsTable.id,
+    }),
+  },
+  households: {
+    guest: r.many.guestsTable(),
   },
 }));
