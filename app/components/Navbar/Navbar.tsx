@@ -10,6 +10,7 @@ const Navbar = async () => {
       <a href="/">Home</a>
       {isValidSession && (
         <>
+          <a href="/guests">Guests</a>
           <a href="/vendors">Vendors</a>
         </>
       )}
