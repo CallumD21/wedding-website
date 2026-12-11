@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import * as Styled from "./Household.styles";
+import * as Styled from "./Guest.styles";
 import Guest from "./Guest";
 
 interface HouseholdProps {
