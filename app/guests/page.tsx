@@ -1,4 +1,5 @@
 import { Heading } from "../globals.styles";
+import HouseholdsGrid from "../components/Household";
 
 export default function Guests() {
   return (
@@ -6,6 +7,7 @@ export default function Guests() {
       <Heading>
         Guest page
       </Heading>
+      <HouseholdsGrid />
     </>
   );
 }

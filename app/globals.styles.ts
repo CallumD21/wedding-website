@@ -60,3 +60,7 @@ export const Message = styled.text<{ $status?: string }>`
   font-size: 14px;
   margin-bottom: 1rem;
 `;
+
+export const Text = styled.p`
+  text-align: left;
+`;

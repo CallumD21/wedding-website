@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, SubmitEvent } from "react";
-import { Button, Message, Input, TextButton } from "../../globals.styles";
+import { Button, Message, Input } from "../../globals.styles";
 import { createAccount, login } from "./LoginActions";
 import { LoginForm } from "./Login.styles";
 import PasswordInput from "../PasswordInput/PasswordInput";
