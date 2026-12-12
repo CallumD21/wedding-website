@@ -1,5 +1,5 @@
+import { GuestTable, HouseholdsGrid } from "../components/Guest";
 import { Heading } from "../globals.styles";
-import HouseholdsGrid from "../components/Guest";
 
 export default function Guests() {
   return (
@@ -7,6 +7,7 @@ export default function Guests() {
       <Heading>
         Guest page
       </Heading>
+      <GuestTable />
       <HouseholdsGrid />
     </>
   );

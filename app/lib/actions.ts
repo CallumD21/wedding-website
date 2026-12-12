@@ -21,7 +21,7 @@ export async function createUser(data: InsertUser): Promise<User[]> {
 
 export async function getUsers(
   username: User["username"],
-): Promise<Array<User>> {
+): Promise<User[]> {
   return db.select().from(usersTable).where(eq(usersTable.username, username));
 }
 
@@ -35,7 +35,7 @@ export async function deleteSession(sessionKey: Session["sessionKey"]) {
 
 export async function getSessions(
   sessionKey: Session["sessionKey"],
-): Promise<Array<Session>> {
+): Promise<Session[]> {
   return db
     .select()
     .from(sessionTable)
@@ -50,4 +50,8 @@ export async function createHousehold(
 
 export async function createGuest(data: InsertGuest): Promise<Guest[]> {
   return await db.insert(guestsTable).values(data).returning();
+}
+
+export async function getGuests(): Promise<Guest[]> {
+  return db.select().from(guestsTable);
 }
