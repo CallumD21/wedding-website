@@ -4,12 +4,13 @@ import { useState } from "react";
 import { Button } from "@/app/globals.styles";
 import Household from "./Household";
 import { EMPTY_GUEST, HouseholdDetails } from "@/app/lib/types/GuestTypes";
+import { addHouseholds } from "./GuestActions";
 
 const HouseholdsGrid = () => {
   const [households, setHouseholds] = useState<HouseholdDetails>({});
 
-  const addHouseholds = (newHouseholds: HouseholdDetails) => {
-    console.log(`Households to add: ${JSON.stringify(newHouseholds)}`);
+  const saveHouseholds = (newHouseholds: HouseholdDetails) => {
+    addHouseholds(newHouseholds);
   };
 
   return (
@@ -31,7 +32,7 @@ const HouseholdsGrid = () => {
         Add Household
       </Button>
 
-      <Button $primary type="button" onClick={() => addHouseholds(households)}>
+      <Button $primary type="button" onClick={() => saveHouseholds(households)}>
         Save
       </Button>
 
