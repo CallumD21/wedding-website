@@ -22,7 +22,7 @@ export type User = typeof usersTable.$inferSelect;
 export const sessionTable = pgTable("session_table", {
   id: serial("id").primaryKey(),
   sessionKey: text("session_key").unique().notNull(),
-  userId: serial("user_id").notNull(),
+  userId: integer("user_id").references(() => usersTable.id, {onDelete: "cascade"}).notNull(),
   expiryDate: timestamp("expiry_date").notNull(),
 });
 
@@ -40,7 +40,7 @@ export const guestsTable = pgTable("guests_table", {
   id: serial("id").primaryKey(),
   firstName: text("first_name").notNull(),
   lastName: text("last_name").notNull(),
-  householdId: serial("household_id").notNull(),
+  householdId: integer("household_id").references(() => householdsTable.id, {onDelete: "cascade"}).notNull(),
 });
 
 export type InsertGuest = typeof guestsTable.$inferInsert;
@@ -100,22 +100,22 @@ export const relations = defineRelations(
   },
   (r) => ({
     sessionTable: {
-      session: r.one.usersTable({
+      user: r.one.usersTable({
         from: r.sessionTable.userId,
         to: r.usersTable.id,
       }),
     },
-    users: {
+    usersTable: {
       sessions: r.many.sessionTable(),
     },
     guestsTable: {
-      guest: r.one.householdsTable({
+      household: r.one.householdsTable({
         from: r.guestsTable.householdId,
         to: r.householdsTable.id,
       }),
     },
-    households: {
-      guest: r.many.guestsTable(),
+    householdsTable: {
+      guests: r.many.guestsTable(),
     },
     vendorsTable: {
       type: r.one.vendorTypesTable({
