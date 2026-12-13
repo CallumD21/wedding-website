@@ -77,6 +77,7 @@ export const Text = styled.p`
 export const Table = styled.table`
   min-width: 300px;
   border-collapse: collapse;
+  margin: 20px auto;
 
   th,
   td {
