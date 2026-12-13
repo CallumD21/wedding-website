@@ -38,7 +38,7 @@ const VendorTypesTable = () => {
 
   const addVendorTypeButton = !showAddVendorType && (
     <IconButton onClick={() => setShowAddVendorType(true)}>
-      <img src="/green-plus.svg" alt="Green plus" width={20} />
+      <img src="/green-plus.svg" alt="Add vendor type" width={20} />
     </IconButton>
   );
 
@@ -55,7 +55,7 @@ const VendorTypesTable = () => {
         </thead>
         <tbody>
           {vendorTypes.map((vendorType, index) => (
-            <tr key={vendorType.name}>
+            <tr key={vendorType.id}>
               <td>{vendorType.id}</td>
               <td>{vendorType.name}</td>
               <td>{vendorTypes.length === index + 1 && addVendorTypeButton}</td>
@@ -76,10 +76,10 @@ const VendorTypesTable = () => {
               <td>
                 <Styled.AddTypeButtons>
                   <IconButton onClick={() => submitVendorType()}>
-                    <img src="/green-tick.svg" alt="Green tick" width={15} />
+                    <img src="/green-tick.svg" alt="Save" width={15} />
                   </IconButton>
                   <IconButton onClick={() => setShowAddVendorType(false)}>
-                    <img src="/red-cross.svg" alt="Red cross" width={15} />
+                    <img src="/red-cross.svg" alt="Cancel" width={15} />
                   </IconButton>
                 </Styled.AddTypeButtons>
               </td>
