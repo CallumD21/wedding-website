@@ -9,19 +9,20 @@ import {
   InsertHousehold,
   InsertSession,
   InsertUser,
+  InsertVendorType,
   Session,
   sessionTable,
   User,
   usersTable,
+  VendorType,
+  vendorTypesTable,
 } from "../../db/schema";
 
 export async function createUser(data: InsertUser): Promise<User[]> {
   return await db.insert(usersTable).values(data).returning();
 }
 
-export async function getUsers(
-  username: User["username"],
-): Promise<User[]> {
+export async function getUsers(username: User["username"]): Promise<User[]> {
   return db.select().from(usersTable).where(eq(usersTable.username, username));
 }
 
@@ -54,4 +55,14 @@ export async function createGuest(data: InsertGuest): Promise<Guest[]> {
 
 export async function getGuests(): Promise<Guest[]> {
   return db.select().from(guestsTable);
+}
+
+export async function createVendorType(
+  data: InsertVendorType,
+): Promise<VendorType[]> {
+  return await db.insert(vendorTypesTable).values(data).returning();
+}
+
+export async function getVendorTypes(): Promise<VendorType[]> {
+  return db.select().from(vendorTypesTable);
 }

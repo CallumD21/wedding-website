@@ -35,6 +35,15 @@ export const Button = styled.button<{ $primary?: boolean }>`
   margin-bottom: 1rem;
 `;
 
+export const IconButton = styled.button`
+  display: flex;
+  padding: 0;
+  margin: auto;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+`;
+
 export const Input = styled.input<{ $error?: boolean }>`
   display: block;
   width: 100%;
@@ -63,4 +72,16 @@ export const Message = styled.text<{ $status?: string }>`
 
 export const Text = styled.p`
   text-align: left;
+`;
+
+export const Table = styled.table`
+  min-width: 300px;
+  border-collapse: collapse;
+
+  th,
+  td {
+    border: 1px solid black;
+    border-collapse: collapse;
+    padding: 5px;
+  }
 `;
