@@ -1,6 +1,4 @@
-import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
-import { deleteSession, getSessions } from "./app/lib/actions";
 import { validateSession } from "./app/components/Login/LoginActions";
 
 const LOGIN_PAGE = "/login";
