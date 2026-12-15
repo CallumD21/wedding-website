@@ -1,1 +1,1 @@
-export { default as VendorTypesTable } from "./VendorTypesTable";
+export { default as VendorTypes } from "./VendorTypes";
