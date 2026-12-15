@@ -36,29 +36,30 @@ const VendorTypesTable = () => {
     loadVendorTypes();
   }, []);
 
-  const addVendorTypeButton = !showAddVendorType && (
-    <IconButton onClick={() => setShowAddVendorType(true)}>
-      <img src="/green-plus.svg" alt="Add vendor type" width={20} />
-    </IconButton>
-  );
-
   return (
-    <>
-      Vendor Types:
+    <Styled.VendorTypesTableContainer>
+      <Styled.VendorTypesTableTitle>
+        <h2>Vendor Types</h2>
+        {!showAddVendorType && (
+          <IconButton onClick={() => setShowAddVendorType(true)}>
+            <img src="/green-plus.svg" alt="Add vendor type" width={20} />
+          </IconButton>
+        )}
+      </Styled.VendorTypesTableTitle>
       <Table>
         <thead>
           <tr>
             <th>ID</th>
             <th>Name</th>
-            <th>{vendorTypes.length === 0 && addVendorTypeButton}</th>
+            <th></th>
           </tr>
         </thead>
         <tbody>
-          {vendorTypes.map((vendorType, index) => (
+          {vendorTypes.map((vendorType) => (
             <tr key={vendorType.id}>
               <td>{vendorType.id}</td>
               <td>{vendorType.name}</td>
-              <td>{vendorTypes.length === index + 1 && addVendorTypeButton}</td>
+              <td></td>
             </tr>
           ))}
           {showAddVendorType && (
@@ -92,7 +93,7 @@ const VendorTypesTable = () => {
           Vendor name must be unique and not empty
         </Message>
       )}
-    </>
+    </Styled.VendorTypesTableContainer>
   );
 };
 

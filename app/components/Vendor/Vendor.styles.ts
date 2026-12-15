@@ -1,6 +1,23 @@
 import { Input } from "@/app/globals.styles";
 import styled from "styled-components";
 
+export const VendorTypesTableContainer = styled.div`
+  display: block;
+  border: 2px solid #d1d5db;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: left;
+`;
+
+export const VendorTypesTableTitle = styled.div`
+  display: flex;
+  justify-content: space-between;
+
+  h2 {
+    margin: 0;
+  }
+`;
+
 export const AddTypeButtons = styled.div`
   display: flex;
   gap: 5px;

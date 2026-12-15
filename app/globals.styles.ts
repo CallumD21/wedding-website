@@ -36,9 +36,6 @@ export const Button = styled.button<{ $primary?: boolean }>`
 `;
 
 export const IconButton = styled.button`
-  display: flex;
-  padding: 0;
-  margin: auto;
   border: 0;
   background: transparent;
   cursor: pointer;
