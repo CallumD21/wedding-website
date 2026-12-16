@@ -63,6 +63,17 @@ export async function createVendorType(
   return await db.insert(vendorTypesTable).values(data).returning();
 }
 
+export async function updateVendorType(
+  data: InsertVendorType,
+): Promise<VendorType[]> {
+  if (!data.id) return [];
+  return await db
+    .update(vendorTypesTable)
+    .set({ name: data.name })
+    .where(eq(vendorTypesTable.id, data.id))
+    .returning();
+}
+
 export async function getVendorTypes(): Promise<VendorType[]> {
   return db.select().from(vendorTypesTable);
 }

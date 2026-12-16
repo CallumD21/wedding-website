@@ -28,7 +28,7 @@ export const VendorTypesRow = styled.div`
   }
 `;
 
-export const AddTypeButtons = styled.div`
+export const VendorTypeButtons = styled.div`
   display: flex;
   gap: 5px;
 `;
