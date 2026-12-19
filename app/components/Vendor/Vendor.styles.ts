@@ -41,3 +41,9 @@ export const VendorNameInput = styled(Input)`
   outline: none;
   font-size: 18px;
 `;
+
+export const VendorGrid = styled.div`
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 20px;
+`;

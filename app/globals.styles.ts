@@ -94,3 +94,9 @@ export const Table = styled.table`
     padding: 5px;
   }
 `;
+
+export const Dropdown = styled.select``;
+
+export const DropdownOption = styled.option`
+  text-transform: capitalize;
+`;
