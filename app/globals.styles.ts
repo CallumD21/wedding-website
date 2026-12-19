@@ -1,4 +1,4 @@
-import styled, { createGlobalStyle } from "styled-components";
+import styled, { createGlobalStyle, css } from "styled-components";
 
 export const GlobalStyles = createGlobalStyle`
   html,
@@ -51,12 +51,46 @@ export const BackLink = styled.a`
   color: #185fa5;
 `;
 
-export const Input = styled.input<{ $error?: boolean }>`
+const fieldStyles = css<{ $error?: boolean }>`
   display: block;
   width: 100%;
-  border: 2px solid ${(props) => (props.$error ? "red" : "black")};
-  padding: 0.5rem;
+  padding: 0.6rem 0.75rem;
   margin-bottom: ${(props) => (props.$error ? "0.25rem" : "1rem")};
+  border: 2px solid ${(props) => (props.$error ? "red" : "#d1d5db")};
+  border-radius: 8px;
+  background: white;
+  font-family: inherit;
+  font-size: 16px;
+
+  &:focus {
+    outline: none;
+    border-color: ${(props) => (props.$error ? "red" : "#185fa5")};
+  }
+
+  &::placeholder {
+    color: #6b7280;
+  }
+`;
+
+export const Input = styled.input<{ $error?: boolean }>`
+  ${fieldStyles}
+`;
+
+export const Dropdown = styled.select<{ $error?: boolean }>`
+  ${fieldStyles}
+  cursor: pointer;
+
+  &:has(option[hidden]:checked) {
+    color: #6b7280;
+  }
+`;
+
+export const DropdownOption = styled.option`
+  text-transform: capitalize;
+  padding: 0.5rem 0.75rem;
+  background: white;
+  color: black;
+  font-size: 16px;
 `;
 
 export const TextButton = styled.button`
@@ -93,10 +127,4 @@ export const Table = styled.table`
     border-collapse: collapse;
     padding: 5px;
   }
-`;
-
-export const Dropdown = styled.select``;
-
-export const DropdownOption = styled.option`
-  text-transform: capitalize;
 `;
