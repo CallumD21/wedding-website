@@ -36,9 +36,14 @@ export const Button = styled.button<{ $primary?: boolean }>`
 `;
 
 export const IconButton = styled.button`
+  display: flex;
   border: 0;
   background: transparent;
   cursor: pointer;
+`;
+
+export const IconLink = styled.a`
+  display: flex;
 `;
 
 export const Input = styled.input<{ $error?: boolean }>`
