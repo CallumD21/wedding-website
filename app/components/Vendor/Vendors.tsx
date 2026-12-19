@@ -8,7 +8,7 @@ const Vendors = () => (
     <Styled.VendorTitle>
       <h2>Vendors</h2>
       <IconLink href="/vendor">
-        <img src="/green-plus.svg" alt="Add vendor type" width={20} />
+        <img src="/green-plus.svg" alt="Add vendor" width={20} />
       </IconLink>
     </Styled.VendorTitle>
   </Styled.VendorContainer>

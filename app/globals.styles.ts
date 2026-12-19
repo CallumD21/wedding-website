@@ -46,6 +46,11 @@ export const IconLink = styled.a`
   display: flex;
 `;
 
+export const BackLink = styled.a`
+  display: flex;
+  color: #185fa5;
+`;
+
 export const Input = styled.input<{ $error?: boolean }>`
   display: block;
   width: 100%;
