@@ -82,8 +82,8 @@ const VendorTypes = () => {
   );
 
   return (
-    <Styled.VendorTypesContainer>
-      <Styled.VendorTypesTitle>
+    <Styled.VendorContainer>
+      <Styled.VendorTitle>
         <h2>Vendor Types</h2>
         {updateIndex === undefined && (
           <IconButton
@@ -95,7 +95,7 @@ const VendorTypes = () => {
             <img src="/green-plus.svg" alt="Add vendor type" width={20} />
           </IconButton>
         )}
-      </Styled.VendorTypesTitle>
+      </Styled.VendorTitle>
 
       {vendorTypes.map((vendorType, index) => (
         <Styled.VendorTypesRow key={vendorType.id}>
@@ -130,7 +130,7 @@ const VendorTypes = () => {
           {showError && errorMessage}
         </Styled.VendorTypesRow>
       )}
-    </Styled.VendorTypesContainer>
+    </Styled.VendorContainer>
   );
 };
 

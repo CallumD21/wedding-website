@@ -1,22 +1,22 @@
 import { Input } from "@/app/globals.styles";
 import styled from "styled-components";
 
-export const VendorTypesContainer = styled.div`
+export const VendorContainer = styled.div`
   display: block;
   min-width: 335px;
   border: 2px solid #d1d5db;
   border-radius: 15px;
   padding: 20px;
   text-align: left;
-`;
-
-export const VendorTypesTitle = styled.div`
-  display: flex;
-  justify-content: space-between;
 
   h2 {
     margin: 0;
   }
+`;
+
+export const VendorTitle = styled.div`
+  display: flex;
+  justify-content: space-between;
 `;
 
 export const VendorTypesRow = styled.div`
