@@ -1,17 +1,17 @@
 import { Vendors, VendorTypes } from "../components/Vendor";
 import { Heading } from "../globals.styles";
-import * as Styled from "./Vendor.styles";
+import * as Styled from "./Vendors.styles";
 
 export default function Page() {
   return (
     <>
       <Heading>Vendors</Heading>
-      <Styled.VendorPageRow>
+      <Styled.VendorsPageRow>
         <VendorTypes />
-      </Styled.VendorPageRow>
-      <Styled.VendorPageRow>
+      </Styled.VendorsPageRow>
+      <Styled.VendorsPageRow>
         <Vendors />
-      </Styled.VendorPageRow>
+      </Styled.VendorsPageRow>
     </>
   );
 }

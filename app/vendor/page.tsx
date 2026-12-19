@@ -1,13 +1,17 @@
-import { BackLink, Heading } from "../globals.styles";
+import { VendorForm } from "../components/Vendor";
+import { BackLink } from "../globals.styles";
+import * as Styled from "./Vendor.styles";
 
 export default function Page() {
   return (
     <>
-      <BackLink href="/vendors">
-        <img src="/left-arrow.svg" alt="Back to vendors" width={20} />
-        Back to vendors
-      </BackLink>
-      <Heading>Vendor</Heading>
+      <Styled.VendorPageRow>
+        <BackLink href="/vendors">
+          <img src="/left-arrow.svg" alt="Back to vendors" width={20} />
+          Back to vendors
+        </BackLink>
+      </Styled.VendorPageRow>
+      <VendorForm />
     </>
   );
 }
