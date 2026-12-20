@@ -18,14 +18,35 @@ export const VendorTitle = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 1rem;
 `;
 
-export const VendorTypesRow = styled.div`
-  border-bottom: 1px solid #d1d5db;
+export const VendorTypesRow = styled.div<{
+  $locked?: boolean;
+}>`
+  padding: 0 0.75rem;
+  background: ${(props) => (props.$locked ? "#e8f5e9" : "transparent")};
+  border-bottom: 1px solid #e5e7eb;
+
+  &:last-child {
+    border-bottom: none;
+  }
 
   & > div {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+  }
+
+  p {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  input {
+    margin: 0;
+    font-size: 16px;
   }
 `;
 

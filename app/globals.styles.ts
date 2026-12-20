@@ -141,11 +141,11 @@ export const TextButton = styled.button`
   }
 `;
 
-export const Message = styled.text<{ $status?: string, $spacing?: boolean }>`
+export const Message = styled.text<{ $status?: string; $spacing?: boolean }>`
   display: block;
   color: ${(props) => (props.$status === "error" ? "red" : "green")};
   font-size: 14px;
-  margin-bottom: ${(props) => (props.$spacing === false ? "0" : "1rem")};;
+  margin-bottom: ${(props) => (props.$spacing === false ? "0" : "1rem")};
 `;
 
 export const Text = styled.p<{ $secondary?: boolean }>`
@@ -158,7 +158,6 @@ export const Text = styled.p<{ $secondary?: boolean }>`
 export const DataTable = styled.table`
   width: 100%;
   border-collapse: collapse;
-  margin-top: 1rem;
   font-size: 16px;
   text-align: left;
 

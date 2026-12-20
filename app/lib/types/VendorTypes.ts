@@ -98,8 +98,12 @@ export const createVendorDetails = (vendor: Vendor): VendorDetails => {
   };
 };
 
+export type VendorTypeDetails = VendorType & {
+  locked: boolean;
+};
+
 export type VendorsPageData = {
-  types: VendorType[];
+  types: VendorTypeDetails[];
   vendors: VendorDetails[];
 };
 

@@ -18,6 +18,7 @@ import {
   VendorFormState,
   VendorPageData,
   VendorsPageData,
+  VendorStatus,
 } from "@/app/lib/types/VendorTypes";
 import { Vendor, VendorType } from "@/db/schema";
 
@@ -29,10 +30,22 @@ export const getVendorsPageData = validateFunctionAccess(
   async (): Promise<VendorsPageData> => {
     const results = await Promise.all([getAllTypes(), getAllVendors()]);
     const types = results[0];
+    const vendors = results[1].map((vendor) => createVendorDetails(vendor));
 
     return {
-      types: types,
-      vendors: results[1].map((vendor) => createVendorDetails(vendor)),
+      types: types.map((type) => {
+        const locked =
+          vendors.find(
+            (vendor) =>
+              vendor.typeId === type.id &&
+              vendor.status === VendorStatus.BOOKED,
+          ) !== undefined;
+        return {
+          ...type,
+          locked,
+        };
+      }),
+      vendors,
     };
   },
 );

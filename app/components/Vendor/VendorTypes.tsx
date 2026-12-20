@@ -2,17 +2,17 @@
 
 import { useState } from "react";
 import { createType, updateType } from "./VendorActions";
-import { VendorType } from "@/db/schema";
 import { IconButton, Message, Text } from "@/app/globals.styles";
 import * as Styled from "./Vendor.styles";
+import { VendorTypeDetails } from "@/app/lib/types/VendorTypes";
 
 interface VendorTypesProps {
-  initialVendorTypes: VendorType[];
+  initialVendorTypes: VendorTypeDetails[];
 }
 
 const VendorTypes = ({ initialVendorTypes }: VendorTypesProps) => {
   const [vendorTypes, setVendorTypes] =
-    useState<VendorType[]>(initialVendorTypes);
+    useState<VendorTypeDetails[]>(initialVendorTypes);
   const [updateIndex, setUpdateIndex] = useState<number | undefined>(undefined);
   const [updatedVendorName, setUpdatedVendorName] = useState<string>("");
   const [showError, setShowError] = useState<boolean>(false);
@@ -47,8 +47,11 @@ const VendorTypes = ({ initialVendorTypes }: VendorTypesProps) => {
       setUpdateIndex(undefined);
       setUpdatedVendorName("");
       const newVendorTypes = isAdd
-        ? [...vendorTypes, ...addedVendorTypes]
-        : vendorTypes.with(updateIndex, addedVendorTypes[0]);
+        ? [...vendorTypes, { ...addedVendorTypes[0], locked: false }]
+        : vendorTypes.with(updateIndex, {
+            ...addedVendorTypes[0],
+            locked: vendorTypes[updateIndex].locked,
+          });
       setVendorTypes(newVendorTypes);
     }
   };
@@ -94,7 +97,7 @@ const VendorTypes = ({ initialVendorTypes }: VendorTypesProps) => {
       </Styled.VendorTitle>
 
       {vendorTypes.map((vendorType, index) => (
-        <Styled.VendorTypesRow key={vendorType.id}>
+        <Styled.VendorTypesRow key={vendorType.id} $locked={vendorType.locked}>
           <div>
             {updateIndex === index ? (
               vendorTypeInputRow
@@ -103,6 +106,9 @@ const VendorTypes = ({ initialVendorTypes }: VendorTypesProps) => {
                 <Text>{vendorType.name}</Text>
                 {updateIndex === undefined && (
                   <Styled.VendorTypeButtons>
+                    {vendorType.locked && (
+                      <img src="/lock.svg" alt="Booked" width={20} />
+                    )}
                     <IconButton
                       onClick={() => {
                         setUpdateIndex(index);
