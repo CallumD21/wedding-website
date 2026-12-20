@@ -1,0 +1,1 @@
+ALTER TYPE "vendor_status" ADD VALUE 'Discussing' BEFORE 'Booked';

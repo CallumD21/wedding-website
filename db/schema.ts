@@ -49,6 +49,7 @@ export type Guest = typeof guestsTable.$inferSelect;
 export const vendorStatusEnum = pgEnum("vendor_status", [
   "Considering",
   "Contacted",
+  "Discussing",
   "Booked",
   "Rejected",
 ]);

@@ -66,6 +66,7 @@ export interface VendorFormState {
 
 export enum VendorStatus {
   CONSIDERING = "Considering",
+  DISCUSSING = "Discussing",
   CONTACTED = "Contacted",
   BOOKED = "Booked",
   REJECTED = "Rejected",
