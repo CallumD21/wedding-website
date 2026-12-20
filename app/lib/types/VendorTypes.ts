@@ -64,9 +64,40 @@ export interface VendorFormState {
   errors?: VendorErrors;
 }
 
+export enum VendorStatus {
+  CONSIDERING = "Considering",
+  CONTACTED = "Contacted",
+  BOOKED = "Booked",
+  REJECTED = "Rejected",
+}
+
+export interface VendorDetails {
+  name: string;
+  type?: VendorType;
+  status: VendorStatus;
+  totalCost: number | null;
+  id: number;
+  contactName: string | null;
+  email: string | null;
+  phoneNumber: string | null;
+  website: string | null;
+  notes: string | null;
+}
+
+export const createVendorDetails = (
+  vendor: Vendor,
+  types: VendorType[],
+): VendorDetails => {
+  return {
+    ...vendor,
+    type: types.find((type) => type.id === vendor.typeId),
+    status: vendor.status as VendorStatus,
+  };
+};
+
 export type VendorsPageData = {
   types: VendorType[];
-  vendors: Vendor[];
+  vendors: VendorDetails[];
 };
 
 export type VendorPageData = {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { createType, updateType } from "./VendorActions";
 import { VendorType } from "@/db/schema";
 import { IconButton, Message, Text } from "@/app/globals.styles";

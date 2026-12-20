@@ -13,7 +13,7 @@ export default async function Page() {
         <VendorTypes initialVendorTypes={pageData.types} />
       </Styled.VendorsPageRow>
       <Styled.VendorsPageRow>
-        <Vendors />
+        <Vendors vendors={pageData.vendors} />
       </Styled.VendorsPageRow>
     </>
   );

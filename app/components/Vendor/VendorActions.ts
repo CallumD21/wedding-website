@@ -10,6 +10,7 @@ import {
 } from "@/app/lib/actions";
 import { validateFunctionAccess } from "@/app/lib/dal";
 import {
+  createVendorDetails,
   VendorFormSchema,
   VendorFormState,
   VendorPageData,
@@ -24,10 +25,11 @@ const getAllVendors = async (): Promise<Vendor[]> => await getVendors();
 export const getVendorsPageData = validateFunctionAccess(
   async (): Promise<VendorsPageData> => {
     const results = await Promise.all([getAllTypes(), getAllVendors()]);
+    const types = results[0];
 
     return {
-      types: results[0],
-      vendors: results[1],
+      types: types,
+      vendors: results[1].map((vendor) => createVendorDetails(vendor, types)),
     };
   },
 );
