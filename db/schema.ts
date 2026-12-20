@@ -47,10 +47,10 @@ export type InsertGuest = typeof guestsTable.$inferInsert;
 export type Guest = typeof guestsTable.$inferSelect;
 
 export const vendorStatusEnum = pgEnum("vendor_status", [
-  "considering",
-  "contacted",
-  "booked",
-  "rejected",
+  "Considering",
+  "Contacted",
+  "Booked",
+  "Rejected",
 ]);
 
 export const vendorsTable = pgTable("vendors_table", {
