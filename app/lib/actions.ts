@@ -9,11 +9,14 @@ import {
   InsertHousehold,
   InsertSession,
   InsertUser,
+  InsertVendor,
   InsertVendorType,
   Session,
   sessionTable,
   User,
   usersTable,
+  Vendor,
+  vendorsTable,
   VendorType,
   vendorTypesTable,
 } from "../../db/schema";
@@ -76,4 +79,10 @@ export async function updateVendorType(
 
 export async function getVendorTypes(): Promise<VendorType[]> {
   return db.select().from(vendorTypesTable);
+}
+
+export async function createVendor(
+  data: InsertVendor,
+): Promise<Vendor[]> {
+  return await db.insert(vendorsTable).values(data).returning();
 }

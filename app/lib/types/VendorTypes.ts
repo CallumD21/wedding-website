@@ -1,0 +1,65 @@
+import * as z from "zod";
+import { vendorStatusEnum } from "@/db/schema";
+
+const isBlankOr = (schema: z.ZodType) => (value: string) =>
+  value === "" || schema.safeParse(value).success;
+
+export const VendorFormSchema = z
+  .object({
+    name: z
+      .string()
+      .min(1, { error: "Name must not be empty." })
+      .max(100, { error: "Name must be 100 characters or fewer." }),
+    typeId: z.string().min(1, { error: "Select a type." }),
+    status: z.enum(vendorStatusEnum.enumValues, { error: "Select a status." }),
+    totalCost: z.string().refine(isBlankOr(z.coerce.number().min(0)), {
+      error: "Total cost must be a number, 0 or more.",
+    }),
+    contactName: z
+      .string()
+      .max(100, { error: "Contact name must be 100 characters or fewer." }),
+    email: z
+      .string()
+      .refine(isBlankOr(z.email()), { error: "Enter a valid email address." }),
+    phoneNumber: z
+      .string()
+      .regex(/^\+?[0-9\s()-]*$/, {
+        error: "Phone can only contain digits, spaces and + ( ) -",
+      })
+      .refine(
+        (value) => {
+          const digits = value.replace(/\D/g, "");
+          return (
+            digits.length === 0 || (digits.length >= 10 && digits.length <= 12)
+          );
+        },
+        { error: "Enter a UK phone number (10 to 12 digits)." },
+      ),
+    website: z.string().refine(isBlankOr(z.url({ protocol: /^https?$/ })), {
+      error: "Website must start with http:// or https://",
+    }),
+    notes: z
+      .string()
+      .max(1000, { error: "Notes must be 1000 characters or fewer." }),
+  })
+  .refine((data) => data.status !== "Booked" || data.totalCost !== "", {
+    path: ["totalCost"],
+    error: "Total cost is required once a vendor is booked.",
+  });
+
+export interface VendorErrors {
+  name?: string[];
+  typeId?: string[];
+  status?: string[];
+  totalCost?: string[];
+  contactName?: string[];
+  email?: string[];
+  phoneNumber?: string[];
+  website?: string[];
+  notes?: string[];
+}
+
+export interface VendorFormState {
+  success: boolean;
+  errors?: VendorErrors;
+}

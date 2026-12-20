@@ -42,8 +42,18 @@ export const VendorNameInput = styled(Input)`
   font-size: 18px;
 `;
 
-export const VendorGrid = styled.div`
+export const VendorForm = styled.div`
   display: grid;
   grid-template-columns: auto auto;
   gap: 20px;
+  padding: 20px 0;
+`;
+
+export const VendorFormButtons = styled.div`
+  display: flex;
+  justify-content: end;
+
+  button {
+    margin: 0;
+  }
 `;
