@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, SubmitEvent, ReactNode } from "react";
+import { useState, SubmitEvent, ReactNode } from "react";
 import {
   Button,
   Dropdown,
@@ -12,7 +12,7 @@ import * as Styled from "./Vendor.styles";
 import { submitVendor } from "./VendorActions";
 import { vendorStatusEnum, VendorType } from "@/db/schema";
 import { VendorErrors } from "@/app/lib/types/VendorTypes";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 
 const Field = ({
   errors,
