@@ -35,6 +35,7 @@ const Vendors = ({ vendors, types }: VendorsProps) => {
             <th>Type</th>
             <th>Status</th>
             <th>Next payment</th>
+            <th>Total cost</th>
             <th></th>
           </tr>
         </thead>
@@ -55,6 +56,7 @@ const Vendors = ({ vendors, types }: VendorsProps) => {
                 <td>{types.find((type) => type.id === vendor.typeId)?.name}</td>
                 <td>{vendor.status}</td>
                 <td>-</td>
+                <td>{vendor.totalCost}</td>
                 <IconCell>
                   <div>
                     {!locked && (
