@@ -1,50 +1,77 @@
 "use client";
 
-import { IconLink } from "@/app/globals.styles";
+import {
+  DataRow,
+  DataTable,
+  IconCell,
+  IconLink,
+  Text,
+} from "@/app/globals.styles";
 import * as Styled from "./Vendor.styles";
-import { VendorDetails } from "@/app/lib/types/VendorTypes";
+import { VendorDetails, VendorStatus } from "@/app/lib/types/VendorTypes";
 import { VendorType } from "@/db/schema";
+import { useRouter } from "next/navigation";
 
 interface VendorsProps {
   vendors: VendorDetails[];
   types: VendorType[];
 }
 
-const Vendors = ({ vendors, types }: VendorsProps) => (
-  <Styled.VendorContainer>
-    <Styled.VendorTitle>
-      <h2>Vendors</h2>
-      <IconLink href="/vendor">
-        <img src="/green-plus.svg" alt="Add vendor" width={20} />
-      </IconLink>
-    </Styled.VendorTitle>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Next payment</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        {vendors.map((vendor) => (
-          <tr key={vendor.id}>
-            <td>{vendor.name}</td>
-            <td>{types.find((type) => type.id === vendor.typeId)?.name}</td>
-            <td>{vendor.status}</td>
-            <td>-</td>
-            <td>
-              <IconLink href={`/vendor?id=${vendor.id}`}>
-                <img src="/pencil.svg" alt="Edit vendor" width={20} />
-              </IconLink>
-            </td>
+const Vendors = ({ vendors, types }: VendorsProps) => {
+  const router = useRouter();
+  return (
+    <Styled.VendorContainer>
+      <Styled.VendorTitle>
+        <h2>Vendors</h2>
+        <IconLink href="/vendor">
+          <img src="/green-plus.svg" alt="Add vendor" width={20} />
+        </IconLink>
+      </Styled.VendorTitle>
+      <DataTable>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Next payment</th>
+            <th></th>
           </tr>
-        ))}
-      </tbody>
-    </table>
-  </Styled.VendorContainer>
-);
-
+        </thead>
+        <tbody>
+          {vendors.map((vendor) => {
+            const locked = vendor.status === VendorStatus.BOOKED;
+            return (
+              <DataRow
+                key={vendor.id}
+                $locked={locked}
+                $clickable
+                onClick={() => router.push(`/vendor?id=${vendor.id}`)}
+              >
+                <IconCell>
+                  {locked && <img src="/lock.svg" alt="Booked" width={20} />}
+                </IconCell>
+                <td>{vendor.name}</td>
+                <td>{types.find((type) => type.id === vendor.typeId)?.name}</td>
+                <td>{vendor.status}</td>
+                <td>-</td>
+                <IconCell>
+                  <div>
+                    {!locked && (
+                      <img src="/trash.svg" alt="Delete vendor" width={20} />
+                    )}
+                  </div>
+                </IconCell>
+              </DataRow>
+            );
+          })}
+        </tbody>
+      </DataTable>
+      <Text $secondary>
+        Click a row to open that vendor. Green plus adds a new one. Booked
+        vendors cannot be deleted.
+      </Text>
+    </Styled.VendorContainer>
+  );
+};
 export default Vendors;

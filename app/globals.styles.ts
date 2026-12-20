@@ -148,20 +148,57 @@ export const Message = styled.text<{ $status?: string, $spacing?: boolean }>`
   margin-bottom: ${(props) => (props.$spacing === false ? "0" : "1rem")};;
 `;
 
-export const Text = styled.p`
-  text-align: left;
-  font-size: 18px;
+export const Text = styled.p<{ $secondary?: boolean }>`
+  text-align: ${(props) => (props.$secondary ? "center" : "left")};
+  font-size: ${(props) => (props.$secondary ? "14px" : "18px")};
+  color: ${(props) => (props.$secondary ? "#6b7280" : "inherit")};
+  margin: ${(props) => (props.$secondary ? "0.75rem 0 0" : undefined)};
 `;
 
-export const Table = styled.table`
-  min-width: 300px;
+export const DataTable = styled.table`
+  width: 100%;
   border-collapse: collapse;
-  margin: 20px auto;
+  margin-top: 1rem;
+  font-size: 16px;
+  text-align: left;
 
   th,
   td {
-    border: 1px solid black;
-    border-collapse: collapse;
-    padding: 5px;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: middle;
+  }
+
+  th {
+    border-bottom: 2px solid #d1d5db;
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+`;
+
+export const DataRow = styled.tr<{ $locked?: boolean; $clickable?: boolean }>`
+  background: ${(props) => (props.$locked ? "#e8f5e9" : "transparent")};
+  cursor: ${(props) => (props.$clickable ? "pointer" : "default")};
+
+  &:hover {
+    background: ${(props) =>
+      props.$locked ? "#d7eedb" : props.$clickable ? "#f3f4f6" : "transparent"};
+  }
+`;
+
+export const IconCell = styled.td`
+  width: 1%;
+  white-space: nowrap;
+
+  & > div {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
   }
 `;
