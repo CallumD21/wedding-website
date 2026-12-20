@@ -24,15 +24,53 @@ export const Heading = styled.h1`
   margin-bottom: 3rem;
 `;
 
+const buttonStyles = css`
+  padding: 0.6rem 1.25rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+
+  &:focus-visible {
+    outline: 2px solid #185fa5;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+`;
+
 export const Button = styled.button<{ $primary?: boolean }>`
+  ${buttonStyles}
+  border: 2px solid ${(props) => (props.$primary ? "#185fa5" : "#d1d5db")};
+  background: ${(props) => (props.$primary ? "#185fa5" : "white")};
+  color: ${(props) => (props.$primary ? "white" : "#333333")};
+
+  &:hover:not(:disabled) {
+    background: ${(props) => (props.$primary ? "#144d85" : "#f3f4f6")};
+    border-color: ${(props) => (props.$primary ? "#144d85" : "#9ca3af")};
+  }
+`;
+
+export const GuestButton = styled.button<{ $primary?: boolean }>`
+  ${buttonStyles}
+  border: 2px solid palevioletred;
   background: ${(props) => (props.$primary ? "palevioletred" : "white")};
   color: ${(props) => (props.$primary ? "white" : "palevioletred")};
-  font-size: 1em;
-  padding: 0.25em 1em;
-  border: 2px solid palevioletred;
-  border-radius: 3px;
-  cursor: pointer;
-  margin-bottom: 1rem;
+
+  &:focus-visible {
+    outline-color: palevioletred;
+  }
+
+  &:hover:not(:disabled) {
+    background: ${(props) => (props.$primary ? "#c8567f" : "#fdf0f4")};
+  }
 `;
 
 export const IconButton = styled.button`
@@ -86,7 +124,6 @@ export const Dropdown = styled.select<{ $error?: boolean }>`
 `;
 
 export const DropdownOption = styled.option`
-  text-transform: capitalize;
   padding: 0.5rem 0.75rem;
   background: white;
   color: black;
@@ -104,11 +141,11 @@ export const TextButton = styled.button`
   }
 `;
 
-export const Message = styled.text<{ $status?: string }>`
+export const Message = styled.text<{ $status?: string, $spacing?: boolean }>`
   display: block;
   color: ${(props) => (props.$status === "error" ? "red" : "green")};
   font-size: 14px;
-  margin-bottom: 1rem;
+  margin-bottom: ${(props) => (props.$spacing === false ? "0" : "1rem")};;
 `;
 
 export const Text = styled.p`
