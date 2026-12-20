@@ -56,7 +56,14 @@ const Vendors = ({ vendors, types }: VendorsProps) => {
                 <td>{types.find((type) => type.id === vendor.typeId)?.name}</td>
                 <td>{vendor.status}</td>
                 <td>-</td>
-                <td>{vendor.totalCost}</td>
+                <td>
+                  {vendor.totalCost?.toLocaleString("en-GB", {
+                    style: "currency",
+                    currency: "GBP",
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 2,
+                  })}
+                </td>
                 <IconCell>
                   <div>
                     {!locked && (
