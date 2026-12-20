@@ -12,7 +12,7 @@ import * as Styled from "./Vendor.styles";
 import { submitVendor, getTypes } from "./VendorActions";
 import { vendorStatusEnum, VendorType } from "@/db/schema";
 import { VendorErrors } from "@/app/lib/types/VendorTypes";
-import router from "next/router";
+import { useRouter } from "next/router";
 
 const Field = ({
   errors,
@@ -34,6 +34,8 @@ const Field = ({
 );
 
 const VendorForm = () => {
+  const router = useRouter();
+  
   const [vendorTypes, setVendorTypes] = useState<VendorType[]>([]);
   const [createVendorErrors, setCreateVendorErrors] = useState<VendorErrors>();
 

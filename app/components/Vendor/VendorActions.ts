@@ -9,7 +9,7 @@ import {
 } from "@/app/lib/actions";
 import { validateFunctionAccess } from "@/app/lib/dal";
 import { VendorFormSchema, VendorFormState } from "@/app/lib/types/VendorTypes";
-import { VendorType, vendorStatusEnum } from "@/db/schema";
+import { VendorType } from "@/db/schema";
 
 export const createType = validateFunctionAccess(
   async (name: string): Promise<VendorType[]> =>
@@ -53,7 +53,7 @@ export const submitVendor = validateFunctionAccess(
 
   const validatedVendor = validatedFields.data;
 
-  createVendor({
+  await createVendor({
     ...validatedVendor,
     typeId: Number(validatedVendor.typeId),
     totalCost: validatedVendor.totalCost === "" ? null : Math.round(Number(validatedVendor.totalCost) * 100),
