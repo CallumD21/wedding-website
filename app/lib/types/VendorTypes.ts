@@ -89,7 +89,7 @@ export const createVendorDetails = (vendor: Vendor): VendorDetails => {
     ...vendor,
     typeId: vendor.typeId,
     status: vendor.status as VendorStatus,
-    totalCost: vendor.totalCost ? vendor.totalCost / 100 : undefined,
+    totalCost: vendor.totalCost !== null ? vendor.totalCost / 100 : undefined,
     contactName: vendor.contactName ?? undefined,
     email: vendor.email ?? undefined,
     phoneNumber: vendor.phoneNumber ?? undefined,

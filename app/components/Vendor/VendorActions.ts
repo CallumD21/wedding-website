@@ -104,12 +104,14 @@ export const submitVendor = validateFunctionAccess(
           : Math.round(Number(validatedVendor.totalCost) * 100),
     };
 
-    vendorId
-      ? await updateVendor({
-          ...vendor,
-          id: vendorId,
-        })
-      : await createVendor(vendor);
+    if (vendorId !== undefined) {
+      await updateVendor({
+        ...vendor,
+        id: vendorId,
+      });
+    } else {
+      await createVendor(vendor);
+    }
 
     return {
       success: true,

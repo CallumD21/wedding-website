@@ -21,6 +21,7 @@ export default async function Page({
         </BackLink>
       </Styled.VendorPageRow>
       <VendorForm
+        key={pageData.vendor?.id ?? "new"}
         types={pageData.types}
         initialVendorDetails={pageData.vendor}
       />

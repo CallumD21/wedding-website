@@ -88,7 +88,6 @@ const VendorForm = ({ types, initialVendorDetails }: VendorFormProps) => {
             <Dropdown
               id="typeId"
               name="typeId"
-              defaultValue=""
               value={vendorDetails.typeId ?? ""}
               onChange={(e) =>
                 setVendorDetails({
@@ -113,7 +112,6 @@ const VendorForm = ({ types, initialVendorDetails }: VendorFormProps) => {
             <Dropdown
               id="status"
               name="status"
-              defaultValue=""
               value={vendorDetails.status ?? ""}
               onChange={(e) =>
                 setVendorDetails({
@@ -141,6 +139,13 @@ const VendorForm = ({ types, initialVendorDetails }: VendorFormProps) => {
               placeholder="Total cost"
               type="number"
               step="0.01"
+              value={vendorDetails?.totalCost ?? ""}
+              onChange={(e) =>
+                setVendorDetails({
+                  ...vendorDetails,
+                  totalCost: Number(e.target.value),
+                })
+              }
               $error={!!createVendorErrors?.totalCost}
             />
           </Field>
@@ -151,6 +156,13 @@ const VendorForm = ({ types, initialVendorDetails }: VendorFormProps) => {
               name="contactName"
               placeholder="Contact name"
               type="text"
+              value={vendorDetails?.contactName ?? ""}
+              onChange={(e) =>
+                setVendorDetails({
+                  ...vendorDetails,
+                  contactName: e.target.value,
+                })
+              }
               $error={!!createVendorErrors?.contactName}
             />
           </Field>
@@ -161,6 +173,10 @@ const VendorForm = ({ types, initialVendorDetails }: VendorFormProps) => {
               name="email"
               placeholder="Email"
               type="email"
+              value={vendorDetails?.email ?? ""}
+              onChange={(e) =>
+                setVendorDetails({ ...vendorDetails, email: e.target.value })
+              }
               $error={!!createVendorErrors?.email}
             />
           </Field>
@@ -171,6 +187,13 @@ const VendorForm = ({ types, initialVendorDetails }: VendorFormProps) => {
               name="phoneNumber"
               placeholder="Phone"
               type="tel"
+              value={vendorDetails?.phoneNumber ?? ""}
+              onChange={(e) =>
+                setVendorDetails({
+                  ...vendorDetails,
+                  phoneNumber: e.target.value,
+                })
+              }
               $error={!!createVendorErrors?.phoneNumber}
             />
           </Field>
@@ -181,6 +204,10 @@ const VendorForm = ({ types, initialVendorDetails }: VendorFormProps) => {
               name="website"
               placeholder="Website"
               type="url"
+              value={vendorDetails?.website ?? ""}
+              onChange={(e) =>
+                setVendorDetails({ ...vendorDetails, website: e.target.value })
+              }
               $error={!!createVendorErrors?.website}
             />
           </Field>
@@ -191,6 +218,10 @@ const VendorForm = ({ types, initialVendorDetails }: VendorFormProps) => {
               name="notes"
               placeholder="Notes"
               type="text"
+              value={vendorDetails?.notes ?? ""}
+              onChange={(e) =>
+                setVendorDetails({ ...vendorDetails, notes: e.target.value })
+              }
               $error={!!createVendorErrors?.notes}
             />
           </Field>
