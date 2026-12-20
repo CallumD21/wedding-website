@@ -1,4 +1,4 @@
-import { VendorForm } from "../components/Vendor";
+import { Payments, VendorForm } from "../components/Vendor";
 import { getVendorPageData } from "../components/Vendor/VendorActions";
 import { BackLink } from "../globals.styles";
 import * as Styled from "./Vendor.styles";
@@ -25,6 +25,7 @@ export default async function Page({
         types={pageData.types}
         initialVendorDetails={pageData.vendor}
       />
+      <Payments />
     </>
   );
 }

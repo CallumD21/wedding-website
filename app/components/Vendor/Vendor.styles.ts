@@ -8,6 +8,7 @@ export const VendorContainer = styled.div`
   border-radius: 15px;
   padding: 20px;
   text-align: left;
+  margin-bottom: 30px;
 
   h2 {
     margin: 0;
