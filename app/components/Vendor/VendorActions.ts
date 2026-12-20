@@ -4,13 +4,16 @@ import * as z from "zod";
 import {
   createVendor,
   createVendorType,
+  getVendor,
   getVendors,
   getVendorTypes,
+  updateVendor,
   updateVendorType,
 } from "@/app/lib/actions";
 import { validateFunctionAccess } from "@/app/lib/dal";
 import {
   createVendorDetails,
+  VendorDetails,
   VendorFormSchema,
   VendorFormState,
   VendorPageData,
@@ -29,17 +32,25 @@ export const getVendorsPageData = validateFunctionAccess(
 
     return {
       types: types,
-      vendors: results[1].map((vendor) => createVendorDetails(vendor, types)),
+      vendors: results[1].map((vendor) => createVendorDetails(vendor)),
     };
   },
 );
 
 export const getVendorPageData = validateFunctionAccess(
-  async (): Promise<VendorPageData> => {
-    const results = await getAllTypes();
+  async (id?: string): Promise<VendorPageData> => {
+    const types = await getAllTypes();
+    let vendor: VendorDetails | undefined;
+
+    const vendorId = Number(id);
+    if (!isNaN(vendorId)) {
+      const vendors = await getVendor(vendorId);
+      vendor = vendors.length > 0 ? createVendorDetails(vendors[0]) : undefined;
+    }
 
     return {
-      types: results,
+      types,
+      vendor,
     };
   },
 );
@@ -55,20 +66,22 @@ export const updateType = validateFunctionAccess(
 );
 
 export const submitVendor = validateFunctionAccess(
-  async (formData: FormData): Promise<VendorFormState> => {
-    const extractField = (key: string) =>
-      String(formData.get(key) ?? "").trim();
+  async (
+    vendorDetails: Partial<VendorDetails>,
+    vendorId?: number,
+  ): Promise<VendorFormState> => {
+    const extractField = (value?: string) => String(value ?? "").trim();
 
     const inputtedVendor = {
-      name: extractField("name"),
-      typeId: extractField("typeId"),
-      status: extractField("status"),
-      totalCost: extractField("totalCost"),
-      contactName: extractField("contactName"),
-      email: extractField("email"),
-      phoneNumber: extractField("phoneNumber"),
-      website: extractField("website"),
-      notes: extractField("notes"),
+      name: extractField(vendorDetails.name),
+      typeId: extractField(vendorDetails.typeId?.toString()),
+      status: extractField(vendorDetails.status),
+      totalCost: extractField(vendorDetails.totalCost?.toString()),
+      contactName: extractField(vendorDetails.contactName),
+      email: extractField(vendorDetails.email),
+      phoneNumber: extractField(vendorDetails.phoneNumber),
+      website: extractField(vendorDetails.website),
+      notes: extractField(vendorDetails.notes),
     };
 
     const validatedFields = VendorFormSchema.safeParse(inputtedVendor);
@@ -82,14 +95,21 @@ export const submitVendor = validateFunctionAccess(
 
     const validatedVendor = validatedFields.data;
 
-    await createVendor({
+    const vendor = {
       ...validatedVendor,
       typeId: Number(validatedVendor.typeId),
       totalCost:
         validatedVendor.totalCost === ""
           ? null
           : Math.round(Number(validatedVendor.totalCost) * 100),
-    });
+    };
+
+    vendorId
+      ? await updateVendor({
+          ...vendor,
+          id: vendorId,
+        })
+      : await createVendor(vendor);
 
     return {
       success: true,

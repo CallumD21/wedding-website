@@ -11,7 +11,11 @@ import {
 import * as Styled from "./Vendor.styles";
 import { submitVendor } from "./VendorActions";
 import { vendorStatusEnum, VendorType } from "@/db/schema";
-import { VendorErrors } from "@/app/lib/types/VendorTypes";
+import {
+  VendorDetails,
+  VendorErrors,
+  VendorStatus,
+} from "@/app/lib/types/VendorTypes";
 import { useRouter } from "next/navigation";
 
 const Field = ({
@@ -34,18 +38,25 @@ const Field = ({
 );
 
 interface VendorFormProps {
-  vendorTypes: VendorType[];
+  types: VendorType[];
+  initialVendorDetails?: VendorDetails;
 }
 
-const VendorForm = ({ vendorTypes }: VendorFormProps) => {
+const VendorForm = ({ types, initialVendorDetails }: VendorFormProps) => {
   const router = useRouter();
+  const [vendorDetails, setVendorDetails] = useState<Partial<VendorDetails>>(
+    initialVendorDetails ?? {},
+  );
   const [createVendorErrors, setCreateVendorErrors] = useState<VendorErrors>();
 
-  const onCreateVendor = async (event: SubmitEvent<HTMLFormElement>) => {
+  const onSubmitVendor = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     setCreateVendorErrors(undefined);
-    const formState = await submitVendor(new FormData(event.currentTarget));
+    const formState = await submitVendor(
+      vendorDetails,
+      initialVendorDetails?.id,
+    );
 
     if (formState.success) {
       router.push("/vendors");
@@ -57,7 +68,7 @@ const VendorForm = ({ vendorTypes }: VendorFormProps) => {
   return (
     <Styled.VendorContainer>
       <h2>Vendor details</h2>
-      <form onSubmit={onCreateVendor} noValidate>
+      <form onSubmit={onSubmitVendor} noValidate>
         <Styled.VendorForm>
           <Field errors={createVendorErrors?.name}>
             <Input
@@ -65,6 +76,10 @@ const VendorForm = ({ vendorTypes }: VendorFormProps) => {
               name="name"
               placeholder="Name"
               type="text"
+              value={vendorDetails?.name ?? ""}
+              onChange={(e) =>
+                setVendorDetails({ ...vendorDetails, name: e.target.value })
+              }
               $error={!!createVendorErrors?.name}
             />
           </Field>
@@ -74,12 +89,19 @@ const VendorForm = ({ vendorTypes }: VendorFormProps) => {
               id="typeId"
               name="typeId"
               defaultValue=""
+              value={vendorDetails.typeId ?? ""}
+              onChange={(e) =>
+                setVendorDetails({
+                  ...vendorDetails,
+                  typeId: Number(e.target.value),
+                })
+              }
               $error={!!createVendorErrors?.typeId}
             >
               <DropdownOption value="" disabled hidden>
                 Type
               </DropdownOption>
-              {vendorTypes.map((type) => (
+              {types.map((type) => (
                 <DropdownOption key={type.id} value={type.id}>
                   {type.name}
                 </DropdownOption>
@@ -92,6 +114,13 @@ const VendorForm = ({ vendorTypes }: VendorFormProps) => {
               id="status"
               name="status"
               defaultValue=""
+              value={vendorDetails.status ?? ""}
+              onChange={(e) =>
+                setVendorDetails({
+                  ...vendorDetails,
+                  status: e.target.value as VendorStatus,
+                })
+              }
               $error={!!createVendorErrors?.status}
             >
               <DropdownOption value="" disabled hidden>
@@ -169,7 +198,7 @@ const VendorForm = ({ vendorTypes }: VendorFormProps) => {
 
         <Styled.VendorFormButtons>
           <Button $primary type="submit">
-            Save
+            {initialVendorDetails ? "Update" : "Save"}
           </Button>
         </Styled.VendorFormButtons>
       </form>

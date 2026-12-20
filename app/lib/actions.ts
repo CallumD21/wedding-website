@@ -85,6 +85,19 @@ export async function createVendor(data: InsertVendor): Promise<Vendor[]> {
   return await db.insert(vendorsTable).values(data).returning();
 }
 
+export async function updateVendor(data: InsertVendor): Promise<Vendor[]> {
+  if (!data.id) return [];
+  return await db
+    .update(vendorsTable)
+    .set(data)
+    .where(eq(vendorsTable.id, data.id))
+    .returning();
+}
+
 export async function getVendors(): Promise<Vendor[]> {
   return db.select().from(vendorsTable);
+}
+
+export async function getVendor(vendorId: Vendor["id"]): Promise<Vendor[]> {
+  return db.select().from(vendorsTable).where(eq(vendorsTable.id, vendorId));
 }

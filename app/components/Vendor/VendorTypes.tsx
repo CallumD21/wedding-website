@@ -109,7 +109,7 @@ const VendorTypes = ({ initialVendorTypes }: VendorTypesProps) => {
                         setUpdatedVendorName(vendorType.name);
                       }}
                     >
-                      <img src="/pencil.svg" alt="Edit" width={20} />
+                      <img src="/pencil.svg" alt="Edit type" width={20} />
                     </IconButton>
                   </Styled.VendorTypeButtons>
                 )}

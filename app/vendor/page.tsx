@@ -3,8 +3,14 @@ import { getVendorPageData } from "../components/Vendor/VendorActions";
 import { BackLink } from "../globals.styles";
 import * as Styled from "./Vendor.styles";
 
-export default async function Page() {
-  const pageData = await getVendorPageData();
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | undefined }>;
+}) {
+  const { id } = await searchParams;
+
+  const pageData = await getVendorPageData(id);
 
   return (
     <>
@@ -14,7 +20,10 @@ export default async function Page() {
           Back to vendors
         </BackLink>
       </Styled.VendorPageRow>
-      <VendorForm vendorTypes={pageData.types} />
+      <VendorForm
+        types={pageData.types}
+        initialVendorDetails={pageData.vendor}
+      />
     </>
   );
 }

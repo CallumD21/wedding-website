@@ -71,27 +71,30 @@ export enum VendorStatus {
   REJECTED = "Rejected",
 }
 
-export interface VendorDetails {
+export type VendorDetails = {
   name: string;
-  type?: VendorType;
+  typeId: number;
   status: VendorStatus;
-  totalCost: number | null;
+  totalCost?: number;
   id: number;
-  contactName: string | null;
-  email: string | null;
-  phoneNumber: string | null;
-  website: string | null;
-  notes: string | null;
-}
+  contactName?: string;
+  email?: string;
+  phoneNumber?: string;
+  website?: string;
+  notes?: string;
+};
 
-export const createVendorDetails = (
-  vendor: Vendor,
-  types: VendorType[],
-): VendorDetails => {
+export const createVendorDetails = (vendor: Vendor): VendorDetails => {
   return {
     ...vendor,
-    type: types.find((type) => type.id === vendor.typeId),
+    typeId: vendor.typeId,
     status: vendor.status as VendorStatus,
+    totalCost: vendor.totalCost ? vendor.totalCost / 100 : undefined,
+    contactName: vendor.contactName ?? undefined,
+    email: vendor.email ?? undefined,
+    phoneNumber: vendor.phoneNumber ?? undefined,
+    website: vendor.website ?? undefined,
+    notes: vendor.notes ?? undefined,
   };
 };
 
@@ -102,5 +105,5 @@ export type VendorsPageData = {
 
 export type VendorPageData = {
   types: VendorType[];
-  vendor?: Vendor;
+  vendor?: VendorDetails;
 };
