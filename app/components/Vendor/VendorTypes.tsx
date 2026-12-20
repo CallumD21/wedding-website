@@ -1,21 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createType, getTypes, updateType } from "./VendorActions";
+import { createType, updateType } from "./VendorActions";
 import { VendorType } from "@/db/schema";
 import { IconButton, Message, Text } from "@/app/globals.styles";
 import * as Styled from "./Vendor.styles";
 
-const VendorTypes = () => {
-  const [vendorTypes, setVendorTypes] = useState<VendorType[]>([]);
+interface VendorTypesProps {
+  initialVendorTypes: VendorType[];
+}
+
+const VendorTypes = ({ initialVendorTypes }: VendorTypesProps) => {
+  const [vendorTypes, setVendorTypes] =
+    useState<VendorType[]>(initialVendorTypes);
   const [updateIndex, setUpdateIndex] = useState<number | undefined>(undefined);
   const [updatedVendorName, setUpdatedVendorName] = useState<string>("");
   const [showError, setShowError] = useState<boolean>(false);
-
-  const loadVendorTypes = async () => {
-    const loadedVendorTypes = await getTypes();
-    setVendorTypes(loadedVendorTypes);
-  };
 
   const cancelVendorType = () => {
     setUpdateIndex(undefined);
@@ -52,10 +52,6 @@ const VendorTypes = () => {
       setVendorTypes(newVendorTypes);
     }
   };
-
-  useEffect(() => {
-    loadVendorTypes();
-  }, []);
 
   const vendorTypeInputRow = (
     <>

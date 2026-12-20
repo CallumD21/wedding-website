@@ -1,13 +1,16 @@
 import { Vendors, VendorTypes } from "../components/Vendor";
+import { getVendorsPageData } from "../components/Vendor/VendorActions";
 import { Heading } from "../globals.styles";
 import * as Styled from "./Vendors.styles";
 
-export default function Page() {
+export default async function Page() {
+  const pageData = await getVendorsPageData();
+
   return (
     <>
       <Heading>Vendors</Heading>
       <Styled.VendorsPageRow>
-        <VendorTypes />
+        <VendorTypes initialVendorTypes={pageData.types} />
       </Styled.VendorsPageRow>
       <Styled.VendorsPageRow>
         <Vendors />

@@ -4,12 +4,43 @@ import * as z from "zod";
 import {
   createVendor,
   createVendorType,
+  getVendors,
   getVendorTypes,
   updateVendorType,
 } from "@/app/lib/actions";
 import { validateFunctionAccess } from "@/app/lib/dal";
-import { VendorFormSchema, VendorFormState } from "@/app/lib/types/VendorTypes";
-import { VendorType } from "@/db/schema";
+import {
+  VendorFormSchema,
+  VendorFormState,
+  VendorPageData,
+  VendorsPageData,
+} from "@/app/lib/types/VendorTypes";
+import { Vendor, VendorType } from "@/db/schema";
+
+const getAllTypes = async (): Promise<VendorType[]> =>
+  (await getVendorTypes()).sort((a, b) => a.id - b.id);
+const getAllVendors = async (): Promise<Vendor[]> => await getVendors();
+
+export const getVendorsPageData = validateFunctionAccess(
+  async (): Promise<VendorsPageData> => {
+    const results = await Promise.all([getAllTypes(), getAllVendors()]);
+
+    return {
+      types: results[0],
+      vendors: results[1],
+    };
+  },
+);
+
+export const getVendorPageData = validateFunctionAccess(
+  async (): Promise<VendorPageData> => {
+    const results = await getAllTypes();
+
+    return {
+      types: results,
+    };
+  },
+);
 
 export const createType = validateFunctionAccess(
   async (name: string): Promise<VendorType[]> =>
@@ -21,14 +52,10 @@ export const updateType = validateFunctionAccess(
     await updateVendorType({ id, name }),
 );
 
-export const getTypes = validateFunctionAccess(
-  async (): Promise<VendorType[]> =>
-    (await getVendorTypes()).sort((a, b) => a.id - b.id),
-);
-
 export const submitVendor = validateFunctionAccess(
-  async(formData: FormData): Promise<VendorFormState> => {
-    const extractField = (key: string) => String(formData.get(key) ?? "").trim();
+  async (formData: FormData): Promise<VendorFormState> => {
+    const extractField = (key: string) =>
+      String(formData.get(key) ?? "").trim();
 
     const inputtedVendor = {
       name: extractField("name"),
@@ -44,23 +71,26 @@ export const submitVendor = validateFunctionAccess(
 
     const validatedFields = VendorFormSchema.safeParse(inputtedVendor);
 
-  if (!validatedFields.success) {
+    if (!validatedFields.success) {
+      return {
+        success: false,
+        errors: z.flattenError(validatedFields.error).fieldErrors,
+      };
+    }
+
+    const validatedVendor = validatedFields.data;
+
+    await createVendor({
+      ...validatedVendor,
+      typeId: Number(validatedVendor.typeId),
+      totalCost:
+        validatedVendor.totalCost === ""
+          ? null
+          : Math.round(Number(validatedVendor.totalCost) * 100),
+    });
+
     return {
-      success: false,
-      errors: z.flattenError(validatedFields.error).fieldErrors,
+      success: true,
     };
-  }
-
-  const validatedVendor = validatedFields.data;
-
-  await createVendor({
-    ...validatedVendor,
-    typeId: Number(validatedVendor.typeId),
-    totalCost: validatedVendor.totalCost === "" ? null : Math.round(Number(validatedVendor.totalCost) * 100),
-  });
-
-  return {
-    success: true,
-  };
-  } 
+  },
 );

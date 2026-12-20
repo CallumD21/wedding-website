@@ -1,8 +1,11 @@
 import { VendorForm } from "../components/Vendor";
+import { getVendorPageData } from "../components/Vendor/VendorActions";
 import { BackLink } from "../globals.styles";
 import * as Styled from "./Vendor.styles";
 
-export default function Page() {
+export default async function Page() {
+  const pageData = await getVendorPageData();
+
   return (
     <>
       <Styled.VendorPageRow>
@@ -11,7 +14,7 @@ export default function Page() {
           Back to vendors
         </BackLink>
       </Styled.VendorPageRow>
-      <VendorForm />
+      <VendorForm vendorTypes={pageData.types} />
     </>
   );
 }

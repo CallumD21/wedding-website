@@ -1,5 +1,5 @@
 import * as z from "zod";
-import { vendorStatusEnum } from "@/db/schema";
+import { Vendor, vendorStatusEnum, VendorType } from "@/db/schema";
 
 const isBlankOr = (schema: z.ZodType) => (value: string) =>
   value === "" || schema.safeParse(value).success;
@@ -63,3 +63,13 @@ export interface VendorFormState {
   success: boolean;
   errors?: VendorErrors;
 }
+
+export type VendorsPageData = {
+  types: VendorType[];
+  vendors: Vendor[];
+};
+
+export type VendorPageData = {
+  types: VendorType[];
+  vendor?: Vendor;
+};

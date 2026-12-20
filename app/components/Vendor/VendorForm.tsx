@@ -9,7 +9,7 @@ import {
   Message,
 } from "@/app/globals.styles";
 import * as Styled from "./Vendor.styles";
-import { submitVendor, getTypes } from "./VendorActions";
+import { submitVendor } from "./VendorActions";
 import { vendorStatusEnum, VendorType } from "@/db/schema";
 import { VendorErrors } from "@/app/lib/types/VendorTypes";
 import { useRouter } from "next/router";
@@ -33,16 +33,13 @@ const Field = ({
   </div>
 );
 
-const VendorForm = () => {
-  const router = useRouter();
-  
-  const [vendorTypes, setVendorTypes] = useState<VendorType[]>([]);
-  const [createVendorErrors, setCreateVendorErrors] = useState<VendorErrors>();
+interface VendorFormProps {
+  vendorTypes: VendorType[];
+}
 
-  const loadVendorTypes = async () => {
-    const loadedVendorTypes = await getTypes();
-    setVendorTypes(loadedVendorTypes);
-  };
+const VendorForm = ({ vendorTypes }: VendorFormProps) => {
+  const router = useRouter();
+  const [createVendorErrors, setCreateVendorErrors] = useState<VendorErrors>();
 
   const onCreateVendor = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -56,10 +53,6 @@ const VendorForm = () => {
       setCreateVendorErrors(formState.errors);
     }
   };
-
-  useEffect(() => {
-    loadVendorTypes();
-  }, []);
 
   return (
     <Styled.VendorContainer>
