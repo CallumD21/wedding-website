@@ -1,6 +1,7 @@
 import { Payments, VendorForm } from "../components/Vendor";
 import { getVendorPageData } from "../components/Vendor/VendorActions";
 import { BackLink } from "../globals.styles";
+import { VendorStatus } from "../lib/types/VendorTypes";
 import * as Styled from "./Vendor.styles";
 
 export default async function Page({
@@ -25,7 +26,12 @@ export default async function Page({
         types={pageData.types}
         initialVendorDetails={pageData.vendor}
       />
-      <Payments />
+      {pageData.vendor?.status === VendorStatus.BOOKED && (
+        <Payments
+          vendorId={pageData.vendor.id}
+          initialPayments={pageData.payments}
+        />
+      )}
     </>
   );
 }

@@ -3,16 +3,23 @@
 import * as z from "zod";
 import {
   createVendor,
+  createVendorPayment,
   createVendorType,
   getVendor,
+  getVendorPayments,
   getVendors,
   getVendorTypes,
   updateVendor,
+  updateVendorPayment,
   updateVendorType,
 } from "@/app/lib/actions";
 import { validateFunctionAccess } from "@/app/lib/dal";
 import {
+  createPaymentDetails,
   createVendorDetails,
+  PaymentDetails,
+  PaymentFormSchema,
+  PaymentFormState,
   VendorDetails,
   VendorFormSchema,
   VendorFormState,
@@ -20,7 +27,7 @@ import {
   VendorsPageData,
   VendorStatus,
 } from "@/app/lib/types/VendorTypes";
-import { Vendor, VendorType } from "@/db/schema";
+import { Vendor, VendorPayment, VendorType } from "@/db/schema";
 
 const getAllTypes = async (): Promise<VendorType[]> =>
   (await getVendorTypes()).sort((a, b) => a.id - b.id);
@@ -54,16 +61,21 @@ export const getVendorPageData = validateFunctionAccess(
   async (id?: string): Promise<VendorPageData> => {
     const types = await getAllTypes();
     let vendor: VendorDetails | undefined;
+    let payments: PaymentDetails[] | undefined;
 
     const vendorId = Number(id);
     if (!isNaN(vendorId)) {
       const vendors = await getVendor(vendorId);
       vendor = vendors.length > 0 ? createVendorDetails(vendors[0]) : undefined;
+      payments = (await getVendorPayments(vendorId)).map((payment) =>
+        createPaymentDetails(payment),
+      );
     }
 
     return {
       types,
       vendor,
+      payments,
     };
   },
 );
@@ -78,13 +90,13 @@ export const updateType = validateFunctionAccess(
     await updateVendorType({ id, name }),
 );
 
+const extractField = (value?: string) => String(value ?? "").trim();
+
 export const submitVendor = validateFunctionAccess(
   async (
     vendorDetails: Partial<VendorDetails>,
     vendorId?: number,
   ): Promise<VendorFormState> => {
-    const extractField = (value?: string) => String(value ?? "").trim();
-
     const inputtedVendor = {
       name: extractField(vendorDetails.name),
       typeId: extractField(vendorDetails.typeId?.toString()),
@@ -128,6 +140,54 @@ export const submitVendor = validateFunctionAccess(
 
     return {
       success: true,
+    };
+  },
+);
+
+export const submitPayment = validateFunctionAccess(
+  async (
+    paymentDetails: Partial<PaymentDetails>,
+  ): Promise<PaymentFormState> => {
+    const inputtedPayment = {
+      amount: extractField(paymentDetails.amount),
+      dueDate: extractField(paymentDetails.dueDate),
+      paidDate: extractField(paymentDetails.paidDate),
+    };
+
+    const validatedFields = PaymentFormSchema.safeParse(inputtedPayment);
+
+    if (!validatedFields.success || !paymentDetails.vendorId) {
+      return {
+        success: false,
+        errors: !validatedFields.success
+          ? z.flattenError(validatedFields.error).fieldErrors
+          : undefined,
+      };
+    }
+
+    const validatedPayment = validatedFields.data;
+
+    const payment = {
+      ...validatedPayment,
+      id: paymentDetails.id,
+      vendorId: paymentDetails.vendorId,
+      amount: Math.round(Number(validatedPayment.amount) * 100),
+      paidDate: validatedPayment.paidDate || null,
+    };
+
+    let addedPayments: VendorPayment[];
+
+    if (payment.id !== undefined) {
+      addedPayments = await updateVendorPayment(payment);
+    } else {
+      addedPayments = await createVendorPayment(payment);
+    }
+
+    return {
+      success: true,
+      addedPayments: addedPayments.map((payment) =>
+        createPaymentDetails(payment),
+      ),
     };
   },
 );

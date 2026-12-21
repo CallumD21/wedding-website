@@ -1,5 +1,10 @@
 import * as z from "zod";
-import { Vendor, vendorStatusEnum, VendorType } from "@/db/schema";
+import {
+  Vendor,
+  VendorPayment,
+  vendorStatusEnum,
+  VendorType,
+} from "@/db/schema";
 
 const isBlankOr = (schema: z.ZodType) => (value: string) =>
   value === "" || schema.safeParse(value).success;
@@ -46,6 +51,35 @@ export const VendorFormSchema = z
     path: ["totalCost"],
     error: "Total cost is required once a vendor is booked.",
   });
+
+export interface PaymentErrors {
+  amount?: string[];
+  dueDate?: string[];
+  paidDate?: string[];
+}
+
+export interface PaymentFormState {
+  success: boolean;
+  addedPayments?: PaymentDetails[];
+  errors?: PaymentErrors;
+}
+
+const dateString = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, { error: "Enter a valid date." });
+
+export const PaymentFormSchema = z.object({
+  amount: z
+    .string()
+    .regex(/^\d+(\.\d{1,2})?$/, {
+      error: "Amount must be a number with at most 2 decimal places.",
+    })
+    .refine((value) => Number(value) > 0, {
+      error: "Amount must be more than 0.",
+    }),
+  dueDate: dateString,
+  paidDate: z.union([dateString, z.literal("")]),
+});
 
 export interface VendorErrors {
   name?: string[];
@@ -111,4 +145,23 @@ export type VendorsPageData = {
 export type VendorPageData = {
   types: VendorType[];
   vendor?: VendorDetails;
+  payments?: PaymentDetails[];
+};
+
+export type PaymentDetails = {
+  id: number;
+  vendorId: number;
+  amount: string;
+  dueDate: string;
+  paidDate?: string;
+};
+
+export const createPaymentDetails = (
+  vendorPayment: VendorPayment,
+): PaymentDetails => {
+  return {
+    ...vendorPayment,
+    amount: (vendorPayment.amount / 100).toString(),
+    paidDate: vendorPayment.paidDate ?? undefined,
+  };
 };

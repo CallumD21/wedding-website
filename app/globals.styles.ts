@@ -181,13 +181,28 @@ export const DataTable = styled.table`
   }
 `;
 
-export const DataRow = styled.tr<{ $locked?: boolean; $clickable?: boolean }>`
-  background: ${(props) => (props.$locked ? "#e8f5e9" : "transparent")};
+export const DataRow = styled.tr<{
+  $locked?: boolean;
+  $overdue?: boolean;
+  $clickable?: boolean;
+}>`
+  background: ${(props) =>
+    props.$locked ? "#e8f5e9" : props.$overdue ? "#fdecea" : "transparent"};
   cursor: ${(props) => (props.$clickable ? "pointer" : "default")};
 
   &:hover {
     background: ${(props) =>
-      props.$locked ? "#d7eedb" : props.$clickable ? "#f3f4f6" : "transparent"};
+      props.$locked
+        ? "#d7eedb"
+        : props.$overdue
+          ? "#f9d7d3"
+          : props.$clickable
+            ? "#f3f4f6"
+            : "transparent"};
+  }
+
+  input {
+    margin-bottom: 0;
   }
 `;
 

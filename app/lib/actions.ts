@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 import { db } from "./db";
 import {
   Guest,
@@ -10,12 +10,15 @@ import {
   InsertSession,
   InsertUser,
   InsertVendor,
+  InsertVendorPayment,
   InsertVendorType,
   Session,
   sessionTable,
   User,
   usersTable,
   Vendor,
+  VendorPayment,
+  vendorPaymentsTable,
   vendorsTable,
   VendorType,
   vendorTypesTable,
@@ -100,4 +103,31 @@ export async function getVendors(): Promise<Vendor[]> {
 
 export async function getVendor(vendorId: Vendor["id"]): Promise<Vendor[]> {
   return db.select().from(vendorsTable).where(eq(vendorsTable.id, vendorId));
+}
+
+export async function getVendorPayments(
+  vendorId: Vendor["id"],
+): Promise<VendorPayment[]> {
+  return db
+    .select()
+    .from(vendorPaymentsTable)
+    .where(eq(vendorPaymentsTable.vendorId, vendorId))
+    .orderBy(asc(vendorPaymentsTable.dueDate), asc(vendorPaymentsTable.id));
+}
+
+export async function createVendorPayment(
+  data: InsertVendorPayment,
+): Promise<VendorPayment[]> {
+  return await db.insert(vendorPaymentsTable).values(data).returning();
+}
+
+export async function updateVendorPayment(
+  data: InsertVendorPayment,
+): Promise<VendorPayment[]> {
+  if (!data.id) return [];
+  return await db
+    .update(vendorPaymentsTable)
+    .set(data)
+    .where(eq(vendorPaymentsTable.id, data.id))
+    .returning();
 }
